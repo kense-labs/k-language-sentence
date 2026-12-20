@@ -1,4 +1,4 @@
-namespace core;
+namespace language_sentence_core;
 
 import std;
 

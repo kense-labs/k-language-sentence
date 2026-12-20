@@ -1,7 +1,7 @@
 namespace language_sentence;
 
 import std;
-import .internal.core;
+import .internal.language_sentence_core;
 
 struct SentenceSpans {
     ok:        bool = false,
@@ -24,12 +24,12 @@ fn split_sentences(text: const u8[:], max_sentences: i64) -> SentenceSpans {
     var has_content = false;
     var i: i64 = 0;
     while i < text.len && cnt < max_sentences {
-        if core::is_cn_period(text, i) {
+        if language_sentence_core::is_cn_period(text, i) {
             i += 3;
             cnt += 1;
             if cnt == 1 { first_end = i; }
             has_content = false;
-        } else if core::is_ascii_end(text[i]) {
+        } else if language_sentence_core::is_ascii_end(text[i]) {
             i += 1;
             cnt += 1;
             if cnt == 1 { first_end = i; }
