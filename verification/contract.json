@@ -1,0 +1,8 @@
+{
+  "scope": "中英文句界识别器，识别 ASCII 句末符（. ! ?）与中文全角句号（。），输出句数与首句起止字节偏移。",
+  "domain": "最大句数限制与中英混合标点文本共 24 组状态。",
+  "mutant": [
+    "    if max_sentences < 1 || max_sentences > 64 {",
+    "    if max_sentences < 1 || max_sentences >= 64 {"
+  ]
+}
