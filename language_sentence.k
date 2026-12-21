@@ -10,12 +10,12 @@ struct SentenceSpans {
     first_end: i64  = 0,
 }
 
-fn sentence_diagnostic(rc: i64) -> const u8[:] {
+inline fn sentence_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "max_sentences must be in 1..64";
 }
 
-fn split_sentences(text: const u8[:], max_sentences: i64) -> SentenceSpans {
+inline fn split_sentences(text: const u8[:], max_sentences: i64) -> SentenceSpans {
     if max_sentences < 1 || max_sentences > 64 {
         return SentenceSpans { ok: false, rc: 1, .. };
     }
